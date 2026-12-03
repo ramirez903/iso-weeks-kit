@@ -30,3 +30,10 @@ This library implements that algorithm directly, with no dependencies, so it wor
 ## Edge cases
 
 The most common surprise is that `isoWeekYear` can differ from `getUTCFullYear()`. For example, 2023-01-01 is in ISO week 2022-W52, and 2021-01-01 is in 2020-W53. The functions here always use UTC to avoid timezone-dependent behaviour.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
